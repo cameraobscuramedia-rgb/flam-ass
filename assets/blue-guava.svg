@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" fill="none">
+  <defs>
+    <radialGradient id="bGlow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#0b3659"/>
+      <stop offset="48%" stop-color="#280f28"/>
+      <stop offset="100%" stop-color="#07070c"/>
+    </radialGradient>
+    <linearGradient id="bBottle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00c2ff" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#10152e"/>
+      <stop offset="100%" stop-color="#ff4f8b" stop-opacity="0.8"/>
+    </linearGradient>
+    <filter id="bBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="500" height="420" rx="20" fill="url(#bGlow)"/>
+  <ellipse cx="250" cy="366" rx="175" ry="18" fill="#0d0e1a" stroke="#00c2ff" stroke-opacity="0.45"/>
+
+  <!-- Bottle -->
+  <g transform="translate(128, 56)">
+    <rect x="44" y="0" width="32" height="52" rx="4" fill="#0b1122"/>
+    <rect x="42" y="-5" width="36" height="14" rx="3" fill="#00c2ff"/>
+    <path d="M44 50 C44 74 16 86 16 122 L16 294 C16 306 25 314 38 314 L82 314 C95 314 104 306 104 294 L104 122 C104 86 76 74 76 50 Z" fill="url(#bBottle)" stroke="#00c2ff" stroke-width="2"/>
+    <rect x="22" y="136" width="76" height="136" rx="8" fill="#090b17" stroke="url(#bBottle)" stroke-width="1.6"/>
+    <path d="M60 154 C60 154 72 168 72 180 C72 188 66 193 60 193 C54 193 48 188 48 180 C48 168 60 154 60 154 Z" fill="#00c2ff" filter="url(#bBlur)"/>
+    <circle cx="60" cy="181" r="4.5" fill="#ff4f8b"/>
+    <text x="60" y="216" text-anchor="middle" fill="#fff" font-family="Impact, Arial, sans-serif" font-size="13.5" letter-spacing="0.8">FLAM ASS</text>
+    <text x="60" y="234" text-anchor="middle" fill="#00c2ff" font-family="Arial, sans-serif" font-size="8" font-weight="700">BLUE + GUAVA</text>
+    <text x="60" y="250" text-anchor="middle" fill="#ff73a5" font-family="Arial, sans-serif" font-size="7.5">280,000 SHU</text>
+    <rect x="26" y="96" width="9" height="198" rx="4.5" fill="#fff" fill-opacity="0.14"/>
+  </g>
+
+  <!-- Can -->
+  <g transform="translate(274, 182)">
+    <rect x="8" y="0" width="78" height="9" rx="4" fill="#d0d6e0"/>
+    <path d="M10 8 L84 8 L90 20 L90 174 L84 184 L10 184 L4 174 L4 20 Z" fill="#0d1122" stroke="#00c2ff" stroke-width="1.8"/>
+    <rect x="4" y="48" width="86" height="88" fill="url(#bBottle)" fill-opacity="0.35"/>
+    <text x="47" y="86" text-anchor="middle" fill="#fff" font-family="Impact, Arial, sans-serif" font-size="13.5" letter-spacing="0.8">FLAM ASS</text>
+    <text x="47" y="104" text-anchor="middle" fill="#ff669e" font-family="Arial, sans-serif" font-size="7.5" font-weight="700">BLUE GUAVA FIZZ</text>
+    <text x="47" y="120" text-anchor="middle" fill="#7be0ff" font-family="Arial, sans-serif" font-size="7.2">330ML • 6.8%</text>
+  </g>
+
+  <!-- Halved Pink Guava -->
+  <g transform="translate(362, 312)">
+    <ellipse cx="42" cy="34" rx="40" ry="25" fill="#276e3e" stroke="#4ade80" stroke-width="2"/>
+    <ellipse cx="42" cy="32" rx="32" ry="19" fill="#ff4f8b"/>
+    <ellipse cx="42" cy="32" rx="17" ry="9.5" fill="#ff8db5"/>
+    <circle cx="36" cy="31" r="2" fill="#ffd97d"/>
+    <circle cx="44" cy="34" r="2" fill="#ffd97d"/>
+    <circle cx="49" cy="29" r="2" fill="#ffd97d"/>
+  </g>
+
+  <!-- Electric Blue Chili -->
+  <path d="M72 346 C106 322 142 336 150 352 C124 360 98 364 68 354 Z" fill="#00c2ff" filter="url(#bBlur)"/>
+</svg>

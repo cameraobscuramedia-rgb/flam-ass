@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" fill="none">
+  <rect width="500" height="420" rx="20" fill="#0b0910"/>
+  <rect x="65" y="210" width="370" height="150" rx="16" fill="#15121d" stroke="#362e47" stroke-width="2"/>
+  <g transform="translate(105, 76)">
+    <rect x="26" y="0" width="22" height="38" rx="3" fill="#22e584"/>
+    <path d="M26 36 C26 52 10 62 10 88 L10 218 L64 218 L64 88 C64 62 48 52 48 36 Z" fill="#0f231a" stroke="#22e584" stroke-width="1.6"/>
+    <text x="37" y="152" text-anchor="middle" fill="#22e584" font-family="Arial, sans-serif" font-size="11" font-weight="700">GREEN</text>
+  </g>
+  <g transform="translate(213, 62)">
+    <rect x="26" y="0" width="22" height="42" rx="3" fill="#00c2ff"/>
+    <path d="M26 40 C26 56 10 66 10 92 L10 232 L64 232 L64 92 C64 66 48 56 48 40 Z" fill="#131936" stroke="#00c2ff" stroke-width="1.8"/>
+    <text x="37" y="156" text-anchor="middle" fill="#00c2ff" font-family="Arial, sans-serif" font-size="11" font-weight="700">BLUE</text>
+    <text x="37" y="172" text-anchor="middle" fill="#ff4f8b" font-family="Arial, sans-serif" font-size="9.5" font-weight="700">GUAVA</text>
+  </g>
+  <g transform="translate(321, 76)">
+    <rect x="26" y="0" width="22" height="38" rx="3" fill="#ff2e2e"/>
+    <path d="M26 36 C26 52 10 62 10 88 L10 218 L64 218 L64 88 C64 62 48 52 48 36 Z" fill="#240b10" stroke="#ff2e2e" stroke-width="1.6"/>
+    <text x="37" y="152" text-anchor="middle" fill="#ff4d4d" font-family="Arial, sans-serif" font-size="11" font-weight="700">RED</text>
+  </g>
+  <rect x="65" y="250" width="370" height="110" rx="14" fill="#100d17" stroke="#f5b041" stroke-opacity="0.5"/>
+  <text x="250" y="298" text-anchor="middle" fill="#ffffff" font-family="Impact, Arial, sans-serif" font-size="22" letter-spacing="2">FLAM ASS TRIO</text>
+  <text x="250" y="324" text-anchor="middle" fill="#f5b041" font-family="Arial, sans-serif" font-size="11" font-weight="700">3 x 700ML RESERVE BOX</text>
+</svg>
