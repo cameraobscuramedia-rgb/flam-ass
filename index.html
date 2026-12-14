@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLAM ASS — משקאות חריפים בדרגות אש | פחיות ובקבוקים</title>
+  <meta name="description" content="FLAM ASS — חנות בוטיק למשקאות חריפים ופחיות קוקטייל עם שילובי חריפות מדויקים: פלפל ירוק פריך, פלפל אדום לוהט ופלפל כחול נדיר עם גויאבה טרופית." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Heebo:wght@300;400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient ember background glow -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-red"></div>
+    <div class="glow-orb orb-blue"></div>
+    <div class="glow-orb orb-green"></div>
+  </div>
+
+  <!-- 18+ Age Gate Modal -->
+  <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate__card">
+      <div class="brand-mark brand-mark--lg">
+        <span class="flame-icon" aria-hidden="true">🔥</span>
+        <span class="brand-wordmark">FLAM ASS</span>
+      </div>
+      <div class="age-badge">18+ בלבד</div>
+      <h2 id="ageGateTitle">ברוכים הבאים לאזור החריף</h2>
+      <p>הכניסה לאתר והרכישה בחנות <strong>FLAM ASS</strong> מיועדות למבוגרים מגיל 18 ומעלה בלבד. צריכת אלכוהול אחראית מתחילה כאן.</p>
+      <div class="age-gate__actions">
+        <button id="confirmAgeBtn" class="btn btn--flame btn--full" type="button">אני מעל גיל 18 — כניסה לחנות</button>
+        <button id="denyAgeBtn" class="btn btn--ghost btn--full" type="button">אני מתחת לגיל 18</button>
+      </div>
+      <p id="ageDeniedMsg" class="age-denied-msg" hidden>מצטערים, הכניסה לאתר מותרת מגיל 18 ומעלה בלבד.</p>
+    </div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <span>⚡ מהדורת קיץ-חורף מוגבלת: <strong>פלפל כחול + גויאבה ורודה</strong> עכשיו במלאי • משלוח מצונן חינם בהזמנה מעל ₪250</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="FLAM ASS דף הבית">
+        <span class="brand-flame" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C12 2 16.5 6.5 16.5 11C16.5 12.6 15.8 14 14.8 15C15.4 13.7 15.1 12.1 14 11.2C14 13.5 12.2 15.2 12.2 15.2C12.2 15.2 10.5 13.6 10.5 11.4C9 12.6 8.2 14.4 8.6 16.3C7.2 15 6.5 13.1 6.5 11C6.5 6.8 12 2 12 2Z" fill="url(#flameGrad)"/>
+            <path d="M12 22C16.1421 22 19.5 18.6421 19.5 14.5C19.5 11.5 17.5 8.5 16 7C16.5 9.5 15.2 11.8 13.5 12.5C13.8 10.2 12.5 8 11 6.5C11.2 9.2 9.2 10.8 8.2 12.2C6.8 10.8 6.5 8.8 7 7C5.5 8.8 4.5 11.5 4.5 14.5C4.5 18.6421 7.85786 22 12 22Z" stroke="url(#flameGrad)" stroke-width="1.4" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="flameGrad" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF2E2E"/>
+                <stop offset="0.55" stop-color="#FF4F8B"/>
+                <stop offset="1" stop-color="#00C2FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-wordmark">FLAM ASS</span>
+          <span class="brand-sub">SPICY CRAFT SPIRITS</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <a href="#spice-scale">סולם החריפות</a>
+        <a href="#catalog">פחיות ובקבוקים</a>
+        <a href="#blue-guava">כחול + גויאבה</a>
+        <a href="#recipes">קוקטיילים</a>
+        <a href="#club">מועדון האש</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="openCartBtn" class="cart-btn" type="button" aria-label="פתח סל קניות">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>סל קניות</span>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="תפריט">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="mobile-nav" hidden>
+      <a href="#spice-scale">סולם החריפות</a>
+      <a href="#catalog">פחיות ובקבוקים</a>
+      <a href="#blue-guava">מהדורת כחול + גויאבה</a>
+      <a href="#recipes">קוקטיילים</a>
+      <a href="#club">מועדון האש</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>פחיות 330 מ״ל • בקבוקי 700 מ״ל • זיקוק בוטיק</span>
+          </div>
+          <h1>
+            חריפות שלא מתנצלת.<br />
+            <span class="gradient-text">טעמים שמציתים את הלילה.</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>FLAM ASS</strong> מביאה למדף סדרת משקאות חריפים ופחיות קוקטייל מוכנות לשתייה עם שילובים מדויקים של <strong>פלפל ירוק</strong> פריך, <strong>פלפל אדום</strong> מעושן ו<strong>פלפל כחול נדיר בשילוב גויאבה ורודה</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#catalog" class="btn btn--flame">גלו את הפחיות והבקבוקים</a>
+            <a href="#blue-guava" class="btn btn--blue-guava">מהדורת כחול + גויאבה</a>
+          </div>
+
+          <div class="hero-spice-pills" aria-label="דרגות חריפות">
+            <button type="button" class="spice-pill spice-pill--green" data-jump-spice="green">
+              <span class="dot"></span>
+              <div>
+                <strong>פלפל ירוק</strong>
+                <small>25,000 SHU • רענן</small>
+              </div>
+            </button>
+            <button type="button" class="spice-pill spice-pill--red" data-jump-spice="red">
+              <span class="dot"></span>
+              <div>
+                <strong>פלפל אדום</strong>
+                <small>120,000 SHU • לוהט</small>
+              </div>
+            </button>
+            <button type="button" class="spice-pill spice-pill--blue" data-jump-spice="blue">
+              <span class="dot"></span>
+              <div>
+                <strong>כחול + גויאבה</strong>
+                <small>280,000 SHU • טרופי חשמלי</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/hero-flamass.svg" alt="בקבוקים ופחיות של FLAM ASS עם פלפלים ירוקים, אדומים, כחולים וגויאבה ורודה" class="hero-img" />
+            <div class="hero-float-card hero-float-card--top">
+              <span class="float-label">הנמכר ביותר</span>
+              <strong>כחול מיוחד + גויאבה</strong>
+              <span class="float-meta">42% ABV • סדרת Reserve</span>
+            </div>
+            <div class="hero-float-card hero-float-card--bottom">
+              <span class="float-label">השריה טבעית 100%</span>
+              <strong>ללא תמציות מלאכותיות</strong>
+              <span class="float-meta">פלפלים טריים ופרי אמיתי</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Spice Scale Section -->
+    <section id="spice-scale" class="section spice-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">סולם החריפות האינטראקטיבי</span>
+          <h2>בחרו את עוצמת האש שלכם</h2>
+          <p>לחצו על אחד הפלפלים כדי לחקור את פרופיל הטעם, רמת הסקוביל (SHU) והמשקאות המתאימים בסדרה.</p>
+        </div>
+
+        <div class="spice-selector-grid">
+          <button type="button" class="spice-tab is-active" data-spice="green">
+            <div class="spice-tab__top">
+              <span class="spice-chip spice-chip--green">רמה 01 • ירוק פריך</span>
+              <span class="flames">🌶️🌶️</span>
+            </div>
+            <h3>פלפל ירוק (Green Venom)</h3>
+            <p>חלפיניו, סראנו וגרידת ליים — כניסה רעננה עם עקיצה חדה ונקייה.</p>
+          </button>
+
+          <button type="button" class="spice-tab" data-spice="red">
+            <div class="spice-tab__top">
+              <span class="spice-chip spice-chip--red">רמה 02 • אדום לוהט</span>
+              <span class="flames">🌶️🌶️🌶️🌶️</span>
+            </div>
+            <h3>פלפל אדום (Crimson Burn)</h3>
+            <p>הבנרו אדום מעושן וקאיין — חום עמוק שמתפשט בחך ומדליק כל צ'ייסר.</p>
+          </button>
+
+          <button type="button" class="spice-tab" data-spice="blue">
+            <div class="spice-tab__top">
+              <span class="spice-chip spice-chip--blue">רמה 03 • כחול + גויאבה</span>
+              <span class="flames">🌶️🌶️🌶️🌶️🌶️</span>
+            </div>
+            <h3>פלפל כחול מיוחד עם גויאבה</h3>
+            <p>זן פלפל כחול נדיר פוגש מחית גויאבה ורודה — מתוק בשנייה הראשונה, מחשמל בשנייה שאחריה.</p>
+          </button>
+        </div>
+
+        <!-- Dynamic Spice Detail Panel -->
+        <div id="spiceDetailPanel" class="spice-detail-card theme-green">
+          <div class="spice-detail__info">
+            <div class="spice-detail__header">
+              <span id="detailBadge" class="spice-badge">25,000 SHU</span>
+              <h3 id="detailTitle">FLAM ASS — פלפל ירוק (Green Venom)</h3>
+            </div>
+            <p id="detailDesc">
+              תזקיק חלק בהשריה קרה עם פלפלי חלפיניו וסראנו טריים שנקטפו בשיא הירוק שלהם. מעניק מכת רעננות עשבונית ובועטת בלי לכבות את הערב מוקדם מדי. מושלם כצ'ייסר קפוא או עם טוניק וליים.
+            </p>
+            <div class="detail-pairings">
+              <div>
+                <span class="meta-label">תווי טעם:</span>
+                <strong id="detailNotes">חלפיניו פריך, ליים כתוש, נענע קרה, מלח ים</strong>
+              </div>
+              <div>
+                <span class="meta-label">פורמטים זמינים:</span>
+                <strong id="detailFormats">בקבוק 700 מ״ל (38% ABV) • פחית 330 מ״ל (6.2% ABV)</strong>
+              </div>
+            </div>
+            <div class="spice-detail__cta">
+              <button id="filterByDetailBtn" type="button" class="btn btn--flame">הצג משקאות בגוון זה בחנות</button>
+            </div>
+          </div>
+
+          <div class="spice-detail__meters">
+            <div class="meter-row">
+              <div class="meter-label"><span>עוצמת חריפות</span><strong id="meterHeatVal">45%</strong></div>
+              <div class="meter-track"><div id="meterHeatBar" class="meter-fill" style="width: 45%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>מתיקות ופירותיות</span><strong id="meterSweetVal">30%</strong></div>
+              <div class="meter-track"><div id="meterSweetBar" class="meter-fill" style="width: 30%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>רעננות הדרים</span><strong id="meterFreshVal">92%</strong></div>
+              <div class="meter-track"><div id="meterFreshBar" class="meter-fill" style="width: 92%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>עומק ועישון</span><strong id="meterSmokeVal">25%</strong></div>
+              <div class="meter-track"><div id="meterSmokeBar" class="meter-fill" style="width: 25%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="catalog" class="section catalog-section">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="section-kicker">החנות הרשמית</span>
+            <h2>פחיות, בקבוקים ומארזי אש</h2>
+          </div>
+          <p>בחרו בין בקבוקי זכוכית 700 מ״ל לבר הביתי לבין פחיות 330 מ״ל צוננות ומוכנות לשתייה מיד.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="catalog-controls">
+          <div class="filter-group" role="group" aria-label="סינון לפי פורמט">
+            <button type="button" class="filter-pill is-active" data-format="all">הכל</button>
+            <button type="button" class="filter-pill" data-format="can">פחיות 330 מ״ל</button>
+            <button type="button" class="filter-pill" data-format="bottle">בקבוקים 700 מ״ל</button>
+            <button type="button" class="filter-pill" data-format="pack">מארזים</button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="סינון לפי פלפל">
+            <button type="button" class="filter-pill is-active" data-flavor="all">כל הרמות</button>
+            <button type="button" class="filter-pill filter-pill--green" data-flavor="green">פלפל ירוק</button>
+            <button type="button" class="filter-pill filter-pill--red" data-flavor="red">פלפל אדום</button>
+            <button type="button" class="filter-pill filter-pill--blue" data-flavor="blue">כחול + גויאבה</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="product-grid" aria-live="polite">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Spotlight: Blue Pepper & Guava -->
+    <section id="blue-guava" class="section spotlight-section">
+      <div class="container spotlight-grid">
+        <div class="spotlight-media">
+          <div class="spotlight-img-wrap">
+            <img src="assets/blue-guava.svg" alt="בקבוק ופחית FLAM ASS במהדורה מיוחדת פלפל כחול וגויאבה ורודה" />
+            <div class="spotlight-stamp">LIMITED EDITION</div>
+          </div>
+        </div>
+
+        <div class="spotlight-content">
+          <span class="section-kicker section-kicker--blue">היהלום שבכתר • פלפל כחול + גויאבה</span>
+          <h2>כחול נדיר. גויאבה טרופית. <br /><span class="gradient-blue-guava">שילוב ששובר את החוקים.</span></h2>
+          <p class="spotlight-lead">
+            במעבדת הטעמים של <strong>FLAM ASS</strong> חיפשנו שילוב שייתן מכה של חריפות גבוהה בלי לשרוף את האופי של הפרי. הפתרון: השריה כפולה של זן פלפל כחול ארומטי ונדיר יחד עם מיצוי טבעי של גויאבה ורודה בשלה.
+          </p>
+
+          <div class="spotlight-features">
+            <div class="feature-item">
+              <span class="feature-icon">🔵</span>
+              <div>
+                <h4>גל חום מדורג</h4>
+                <p>הלגימה נפתחת במתיקות קטיפתית של גויאבה טרופית, ורק לאחר 3 שניות מתפרץ החום החשמלי של הפלפל הכחול.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🌺</span>
+              <div>
+                <h4>צבע וארומה בלתי נשכחים</h4>
+                <p>ללא צבעי מאכל — גוון עמוק של פירות טרופיים וארומה שמרגישים ברגע שפותחים את הפחית או הפקק.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">❄️</span>
+              <div>
+                <h4>מושלם קפוא או בקוקטייל</h4>
+                <p>שדרגו צ'ייסרים ישירות מהמקפיא או מזגו את הפחית המוגזת מעל קרח כתוש ופלח ליים.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-actions">
+            <button type="button" class="btn btn--blue-guava" id="quickAddBlueBottle">הוסף בקבוק כחול + גויאבה (₪199)</button>
+            <button type="button" class="btn btn--outline" id="quickAddBlueCan">הוסף רביעיית פחיות (₪74)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cocktail Pairings & Craft Section -->
+    <section id="recipes" class="section recipes-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">מהבר שלנו אליכם</span>
+          <h2>3 דרכים להגיש FLAM ASS</h2>
+          <p>בין אם אתם פותחים פחית קרה מהמקרר או מערבבים בקבוק שלם לחברים — אלה השילובים המנצחים.</p>
+        </div>
+
+        <div class="recipes-grid">
+          <article class="recipe-card recipe-card--green">
+            <div class="recipe-tag">פלפל ירוק • רמה 1</div>
+            <h3>Green Snap Tonic</h3>
+            <p>60 מ״ל FLAM ASS פלפל ירוק, מי טוניק יבשים, חצי ליים סחוט ועלה נענע טרי. כתר מלח גס על שפת הכוס.</p>
+            <div class="recipe-meta">
+              <span>⏱️ דקה הכנה</span>
+              <span>🧊 קרח גדול</span>
+            </div>
+          </article>
+
+          <article class="recipe-card recipe-card--red">
+            <div class="recipe-tag">פלפל אדום • רמה 2</div>
+            <h3>Crimson Blood Mule</h3>
+            <p>50 מ״ל FLAM ASS פלפל אדום מעושן, בירת ג׳ינג׳ר חריפה, שפריץ אשכולית אדומה ופלח צ׳ילי טרי לקישוט.</p>
+            <div class="recipe-meta">
+              <span>⏱️ 2 דקות הכנה</span>
+              <span>🔥 עישון עמוק</span>
+            </div>
+          </article>
+
+          <article class="recipe-card recipe-card--blue">
+            <div class="recipe-tag">כחול + גויאבה • רמה 3</div>
+            <h3>Electric Guava Spritz</h3>
+            <p>פחית FLAM ASS כחול-גויאבה קפואה בכוס יין מלאה קרח, 20 מ״ל רום לבן או סודה, ופרוסת גויאבה טרייה.</p>
+            <div class="recipe-meta">
+              <span>⏱️ 30 שניות</span>
+              <span>⚡ חריף-טרופי</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP Fire Club / Newsletter -->
+    <section id="club" class="section club-section">
+      <div class="container">
+        <div class="club-box">
+          <div class="club-content">
+            <span class="section-kicker">מועדון האש • VIP</span>
+            <h2>רוצים גישה מוקדמת למהדורות פלפלים נדירות?</h2>
+            <p>הירשמו וקבלו 10% הנחה להזמנה הראשונה, עדכונים על אצוות כחול-גויאבה חדשות והזמנות לאירועי טעימות.</p>
+          </div>
+          <form id="clubForm" class="club-form" novalidate>
+            <label for="clubEmail" class="sr-only">כתובת אימייל</label>
+            <input id="clubEmail" type="email" placeholder="הכניסו כתובת אימייל..." required />
+            <button type="submit" class="btn btn--flame">הצטרפו עכשיו</button>
+          </form>
+          <p id="clubMsg" class="club-msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-wordmark">FLAM ASS</span>
+        <p>מותג משקאות חריפים ופחיות קוקטייל ישראלי-בוטיקי המתמחה בשילובים מדויקים של פלפלים חריפים ופירות אקזוטיים.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>ניווט מהיר</h4>
+        <a href="#spice-scale">סולם החריפות</a>
+        <a href="#catalog">פחיות ובקבוקים</a>
+        <a href="#blue-guava">מהדורת כחול + גויאבה</a>
+        <a href="#recipes">מתכוני קוקטיילים</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>שירות ומשלוחים</h4>
+        <p>משלוחים לכל הארץ תוך 24–48 שעות</p>
+        <p>שעות פעילות: א׳–ה׳ 10:00–20:00</p>
+        <p>דוא״ל: <a href="mailto:hello@flamass.co.il">hello@flamass.co.il</a></p>
+      </div>
+    </div>
+
+    <div class="container footer-legal">
+      <p class="alcohol-warning">⚠️ אזהרה: מכיל אלכוהול — מומלץ להימנע משתייה מופרזת. המכירה והאספקה מותרות לבני 18 ומעלה בלבד בהתאם לחוק.</p>
+      <p class="copyright">© 2026 FLAM ASS. כל הזכויות שמורות.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartOverlay" class="cart-overlay" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="סל הקניות שלך" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h3>סל האש שלך <span id="drawerCount" class="drawer-count">(0)</span></h3>
+      <button id="closeCartBtn" class="icon-close" type="button" aria-label="סגור סל">✕</button>
+    </div>
+
+    <div class="shipping-bar">
+      <p id="shippingText">הוסיפו מוצרים ב-₪250 למשלוח מצונן חינם</p>
+      <div class="shipping-track">
+        <div id="shippingFill" class="shipping-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-subtotal">
+        <span>סה״כ לתשלום:</span>
+        <strong id="cartSubtotal">₪0</strong>
+      </div>
+      <button id="checkoutBtn" class="btn btn--flame btn--full" type="button">המשך להזמנה</button>
+      <p id="checkoutNote" class="checkout-note" hidden></p>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
